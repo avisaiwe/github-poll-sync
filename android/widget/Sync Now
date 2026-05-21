@@ -1,0 +1,6 @@
+#!/data/data/com.termux/files/usr/bin/sh
+# Tap to: do an immediate sync AND start a polling session
+# (lasts maxDurationMinutes from config, default 60).
+SELF="$(readlink -f "$0")"
+cd "$(dirname "$SELF")/.."   # android/
+exec python -m poll_sync.cli session start

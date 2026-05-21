@@ -1,0 +1,25 @@
+# Local config (contains your PAT — never commit)
+config.json
+
+# Synced repos and runtime state
+repos/
+logs/
+*.log
+session.json
+*.pid
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Node
+node_modules/
+package-lock.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

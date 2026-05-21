@@ -1,0 +1,5 @@
+#!/data/data/com.termux/files/usr/bin/sh
+# Session state + server state + last 20 sync log lines.
+SELF="$(readlink -f "$0")"
+cd "$(dirname "$SELF")/.."
+exec python -m poll_sync.cli status

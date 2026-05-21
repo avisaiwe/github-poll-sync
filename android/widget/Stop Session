@@ -1,0 +1,5 @@
+#!/data/data/com.termux/files/usr/bin/sh
+# Expire the current polling session early (kills the background poller).
+SELF="$(readlink -f "$0")"
+cd "$(dirname "$SELF")/.."
+exec python -m poll_sync.cli session stop

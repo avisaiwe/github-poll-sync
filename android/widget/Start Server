@@ -1,0 +1,5 @@
+#!/data/data/com.termux/files/usr/bin/sh
+# Start the local file server (default http://127.0.0.1:9889).
+SELF="$(readlink -f "$0")"
+cd "$(dirname "$SELF")/.."
+exec python -m poll_sync.cli serve start

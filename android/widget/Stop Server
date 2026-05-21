@@ -1,0 +1,4 @@
+#!/data/data/com.termux/files/usr/bin/sh
+SELF="$(readlink -f "$0")"
+cd "$(dirname "$SELF")/.."
+exec python -m poll_sync.cli serve stop

@@ -1,0 +1,21 @@
+{
+  "token": "github_pat_REPLACE_ME",
+  "repos": [
+    {
+      "owner": "your-github-username",
+      "name": "your-private-repo",
+      "branch": "main",
+      "sparsePaths": []
+    }
+  ],
+  "syncRoot": "./repos",
+  "logDir": "./logs",
+  "server": {
+    "host": "127.0.0.1",
+    "port": 9889
+  },
+  "session": {
+    "pollIntervalMinutes": 5,
+    "maxDurationMinutes": 60
+  }
+}

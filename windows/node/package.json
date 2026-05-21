@@ -1,0 +1,19 @@
+{
+  "name": "github-poll-sync",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Sync private GitHub repos to a local file server, with a system-tray controller. Node implementation.",
+  "type": "module",
+  "main": "src/tray.js",
+  "scripts": {
+    "tray": "node src/tray.js",
+    "sync": "node src/cli.js sync",
+    "tail": "node src/cli.js tail"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "systray2": "^2.1.4"
+  }
+}

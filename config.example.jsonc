@@ -1,0 +1,82 @@
+// =============================================================================
+// github-poll-sync configuration (annotated reference)
+//
+// The scripts load `config.json` (strict JSON, no comments). This `.jsonc`
+// file is the human-readable reference. To get started:
+//   cp config.example.json config.json
+// then edit config.json with your values.
+// =============================================================================
+{
+  // -----------------------------------------------------------------------
+  // GitHub authentication.
+  //
+  // Recommended: a *fine-grained* Personal Access Token with read-only
+  // "Contents" permission, scoped to only the repos listed below.
+  // Mint one at: https://github.com/settings/personal-access-tokens
+  //
+  // The token is embedded in the clone URL as:
+  //   https://<token>@github.com/<owner>/<name>.git
+  // Keep this file readable only by you (chmod 600 config.json on Unix).
+  // -----------------------------------------------------------------------
+  "token": "github_pat_REPLACE_ME",
+
+  // -----------------------------------------------------------------------
+  // Repos to mirror. Each entry becomes <syncRoot>/<name>.
+  //
+  //   sparsePaths: STUB FOR FUTURE USE. Currently parsed but ignored.
+  //     Intended to enable `git sparse-checkout` so only listed subpaths
+  //     are materialized on disk. Useful for huge repos where you only
+  //     want one folder (e.g. ["userscripts/"]). Evaluate before enabling.
+  // -----------------------------------------------------------------------
+  "repos": [
+    {
+      "owner": "your-github-username",
+      "name": "your-private-repo",
+      "branch": "main",
+      "sparsePaths": []
+    }
+  ],
+
+  // Where mirrored repos live on disk. Relative paths are relative to
+  // the script's working directory (the repo root by default).
+  "syncRoot": "./repos",
+
+  // Where logs are written. Both the sync logger and the file server's
+  // request log live here.
+  "logDir": "./logs",
+
+  // -----------------------------------------------------------------------
+  // Local file server. Violentmonkey points at:
+  //   http://<host>:<port>/<repo-name>/path/to/script.user.js
+  //
+  // Default binding is loopback only — only this device can fetch.
+  // To make the server reachable from other devices on your LAN
+  // (e.g. fetch from your phone to your PC), change host to "0.0.0.0".
+  // WARNING: doing so exposes code from your *private* repos to anyone
+  // on the same network. Only do this on a trusted LAN.
+  // -----------------------------------------------------------------------
+  "server": {
+    "host": "127.0.0.1",
+    "port": 9889
+  },
+
+  // -----------------------------------------------------------------------
+  // Sync session model.
+  //
+  // Polling is OFF by default. Tapping "Sync Now" performs one sync AND
+  // starts a session. While the session is active, a poller re-syncs
+  // every `pollIntervalMinutes`. After `maxDurationMinutes` from session
+  // start, polling stops automatically — to resume, tap "Sync Now" again.
+  //
+  // GitHub policy notes:
+  //   - Authenticated git fetch is not subject to the REST 5000/hr limit,
+  //     but excessive automated traffic can trigger abuse detection.
+  //   - 5 min × 60 min cap × a handful of repos is comfortably under any
+  //     practical threshold.
+  //   - Do not drop pollIntervalMinutes below ~1.
+  // -----------------------------------------------------------------------
+  "session": {
+    "pollIntervalMinutes": 5,
+    "maxDurationMinutes": 60
+  }
+}
